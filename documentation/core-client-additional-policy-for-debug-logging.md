@@ -126,9 +126,9 @@ This may be installed into a client during construction using the `additionalPol
 
 ```ts
 // Assuming the options bag inherits from CommonClientOptions as it should
-const client = new Client(endpoint, credential, {
+const client = new MyServiceClient(endpoint, credential, {
   additionalPolicies: [debugLoggingPolicy],
 });
 ```
 
-Note that the policy runs _after_ the default policies but _before_ any policies that are appended to the pipeline by the client itself, so for example it runs _after_ the retry policy, but _before_ an appended KeyCredentialPolicy or BearerTokenAuthenticationPolicy.
+Note that the policy runs once per call, before the Retry phase (so it does not see each retry attempt), and after the bearer token authentication policy that the client adds by default.
