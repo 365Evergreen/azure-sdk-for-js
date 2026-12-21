@@ -427,7 +427,7 @@ const { BlobServiceClient } = require("@azure/storage-blob");
 <!DOCTYPE html>
 <html>
   <body>
-    <script src="./index.js"></script>
+    <script type="module" src="./index.js"></script>
   </body>
 </html>
 ```
