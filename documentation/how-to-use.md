@@ -3,7 +3,7 @@
 In this document, we will give a brief introduction on how to use the JavaScript SDK for new users.
 
 1. Prepare your environment.  
-    NodeJS: can be installed from https://nodejs.org/en/download/  
+    NodeJS (version 22 or later): can be installed from https://nodejs.org/en/download/  
     typescript: install it with `npm install -g typescript`.
 
 1. Create a empty folder and `cd` this folder.
@@ -61,9 +61,9 @@ In this document, we will give a brief introduction on how to use the JavaScript
     Eg:
 
     ```ts
-    const client = new ComputeManagementClient(credentials, subscriptionID);
-    const result= await client.galleries.beginCreateOrUpdateAndWait(resourceGroupName, galleryName, gallery);
-    const result= await client.galleryImages.beginCreateOrUpdateAndWait(resourceGroupName, galleryName, galleryImageName, galleryImage);
+    const client = new ComputeManagementClient(credentials, subscriptionId);
+    const result= await client.galleries.createOrUpdate(resourceGroupName, galleryName, gallery);
+    const result= await client.galleryImages.createOrUpdate(resourceGroupName, galleryName, galleryImageName, galleryImage);
     ```
     
 1. Install all the dependencies
