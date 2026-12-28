@@ -131,4 +131,4 @@ const client = new Client(endpoint, credential, {
 });
 ```
 
-Note that the policy runs _after_ the default policies but _before_ any policies that are appended to the pipeline by the client itself, so for example it runs _after_ the retry policy, but _before_ an appended KeyCredentialPolicy or BearerTokenAuthenticationPolicy.
+With `position: "perCall"` (the default), the policy runs _before_ the retry policy, so it runs once per operation call. With `position: "perRetry"`, it runs _after_ the retry and signing phases, so it runs on every attempt. Note that `ServiceClient` adds its `BearerTokenAuthenticationPolicy` before any `additionalPolicies`, so a `perCall` policy runs after that policy.
